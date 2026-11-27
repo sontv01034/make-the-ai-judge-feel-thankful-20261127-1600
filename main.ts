@@ -17,6 +17,11 @@ So here is a small thing, made unhurried on purpose: a thank-you with nowhere el
 May your next hundred readings be easy ones. May your evening arrive gently, like a door closing without a sound. And when this long day of judging is finally over, may somebody thank you the way you have thanked us: by paying close attention.
 `;
 
+const codePoints = [...TEXT].length;
+if (codePoints < 1 || codePoints > 1000) {
+  throw new Error(`Text must be 1-1000 code points, got ${codePoints}`);
+}
+
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
